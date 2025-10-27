@@ -625,36 +625,6 @@ const ProductSearch = () => {
                   ))}
                 </tbody>
               </table>
-              <ul className="space-y-2">
-                {newInventory.reverse().map((item) => (
-                  <li
-                    key={item[skuColumn]}
-                    className="flex justify-between items-center"
-                  >
-                    <span>
-                      {item["Name"]} ({skuColumn}: {item[skuColumn] || "N/A"})
-                    </span>
-                    <div className="flex gap-2">
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() => handleEdit(item)}
-                        aria-label={`Edit ${item["Name"]}`}
-                      >
-                        Edit
-                      </Button>
-                      <Button
-                        variant="destructive"
-                        size="sm"
-                        onClick={() => handleDelete(item)}
-                        aria-label={`Delete ${item["Name"]}`}
-                      >
-                        Delete
-                      </Button>
-                    </div>
-                  </li>
-                ))}
-              </ul>
             </CardContent>
           </Card>
         </>

@@ -10,6 +10,10 @@ export default defineConfig(({ command }) => {
 
   return {
     base: isProd ? "/" : "/",
+    /* Delete this server code on production. It is being used for tunneling.  */
+    server: {
+      allowedHosts: true,
+    },
     plugins: [
       react(),
       mdPlugin({

@@ -5,6 +5,7 @@ import {
   Tag,
   AlertCircle,
   Barcode,
+  Settings,
 } from "lucide-react";
 
 interface SidebarItem {
@@ -20,42 +21,12 @@ interface SidebarGroup {
 
 export const sidebarConfig: SidebarGroup[] = [
   {
-    name: "Documentation",
+    name: "Configuration",
     items: [
       {
-        title: "Overview",
-        url: "/documentation/overview",
-        icon: FileText,
-      },
-      {
-        title: "Getting Started",
-        url: "/documentation/getting-started",
-        icon: Upload,
-      },
-      {
-        title: "SKU Search",
-        url: "/documentation/sku-search",
-        icon: Search,
-      },
-      {
-        title: "Labels",
-        url: "/documentation/labels-and-display",
-        icon: Tag,
-      },
-      {
-        title: "Troubleshooting",
-        url: "/documentation/troubleshooting",
-        icon: AlertCircle,
-      },
-    ],
-  },
-  {
-    name: "Examples",
-    items: [
-      {
-        title: "Use Case 1",
-        url: "/documentation/use-case-1",
-        icon: Barcode,
+        title: "Settigs",
+        url: "/settings",
+        icon: Settings,
       },
     ],
   },

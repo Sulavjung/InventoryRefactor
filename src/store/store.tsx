@@ -1,15 +1,18 @@
 import { configureStore } from "@reduxjs/toolkit";
 import exampleReducer from "@/store/slices/exampleSlices";
+import settingReducer from "@/store/slices/settingSlice";
+import listsReducer from "@/store/slices/listsSlice";
 import { saveState } from "@/utils/localStorage";
 
 const store = configureStore({
   reducer: {
-    example: exampleReducer, // Add reducers here
+    settings: settingReducer,
+    lists: listsReducer,
   },
 });
 
 store.subscribe(() => {
-  saveState("exampleState", store.getState().example);
+  saveState("settings", store.getState().settings);
 });
 
 export default store;

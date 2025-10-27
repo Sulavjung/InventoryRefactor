@@ -10,8 +10,13 @@ import {
 } from "@/components/ui/sidebar";
 
 import { sidebarConfig } from "@/config/sidebar";
+import CreateListModal from "./create-list";
+import { useSelector } from "react-redux";
+import { RootState } from "@/store/store";
+import { FileText } from "lucide-react";
 
 export function AppSidebar() {
+  const { lists } = useSelector((state: RootState) => state.lists);
   const isActive = (url: string) => {
     return url === window.location.pathname;
   };
@@ -42,6 +47,55 @@ export function AppSidebar() {
               </SidebarGroupContent>
             </SidebarGroup>
           ))}
+        {lists.length > 0 && (
+          <SidebarGroup>
+            <SidebarGroupLabel>Lists</SidebarGroupLabel>
+            <SidebarGroupContent>
+              <SidebarMenu>
+                {lists.map((list) => (
+                  <SidebarMenuItem key={list.name}>
+                    <SidebarMenuButton
+                      asChild
+                      isActive={isActive(`/lists/${list.name}`)}
+                    >
+                      <a href={`/lists/${list.name}`}>
+                        <div className="flex items-center w-full">
+                          <>
+                            <FileText
+                              color={
+                                isActive(`/lists/${list.name}`)
+                                  ? "orange"
+                                  : "red"
+                              }
+                              className="mr-2 h-5 w-5"
+                            />
+                            <span>{list.name}</span>
+                          </>
+                          <span className="ml-auto bg-gray-200 text-gray-800 text-xs font-medium px-2.5 py-0.5 rounded-full">
+                            {list.items.length}
+                          </span>
+                        </div>
+                        {/* <FileText
+                          color={
+                            isActive(`/lists/${list.name}`) ? "orange" : "red"
+                          }
+                          className="mr-2 h-5 w-5"
+                        />
+                        <span>{list.name}</span>
+                        <span>{list.items.length}</span> */}
+                      </a>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                ))}
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        )}
+        <SidebarGroup>
+          <SidebarMenuItem>
+            <CreateListModal />
+          </SidebarMenuItem>
+        </SidebarGroup>
       </SidebarContent>
     </Sidebar>
   );
