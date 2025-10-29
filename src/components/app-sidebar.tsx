@@ -18,7 +18,7 @@ import { FileText } from "lucide-react";
 export function AppSidebar() {
   const { lists } = useSelector((state: RootState) => state.lists);
   const isActive = (url: string) => {
-    return url === window.location.pathname;
+    return encodeURI(url) === window.location.pathname;
   };
 
   return (

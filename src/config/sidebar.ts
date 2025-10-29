@@ -24,7 +24,7 @@ export const sidebarConfig: SidebarGroup[] = [
     name: "Configuration",
     items: [
       {
-        title: "Settigs",
+        title: "Settings",
         url: "/settings",
         icon: Settings,
       },

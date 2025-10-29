@@ -28,6 +28,7 @@ import {
 } from "@/components/ui/dialog";
 import { Download, Upload } from "lucide-react";
 import Papa, { ParseResult } from "papaparse";
+import ListMenu from "@/components/lists/ListMenu";
 
 export default function ListPage() {
   const { listName } = useParams();
@@ -162,13 +163,14 @@ export default function ListPage() {
   return (
     <div className="p-6 w-full">
       <div className="flex items-center justify-between mb-4">
-        <p className="text-2xl font-bold mb-4">{list.name}</p>
+        <p className="text-4xl font-bold mb-4">{list.name}</p>
         <div>
           <ImportCsvModal />
           <DownloadCSV
             listItems={list.items}
             listName={listName ? listName : ""}
           />
+          <ListMenu />
         </div>
       </div>
       <div className="">

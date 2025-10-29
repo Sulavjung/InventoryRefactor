@@ -74,6 +74,16 @@ const listsSlice = createSlice({
         saveToLocalStorage(state);
       }
     },
+    changeListName: (
+      state,
+      action: PayloadAction<{ listId: string; newName: string }>
+    ) => {
+      const list = state.lists.find((l) => l.id === action.payload.listId);
+      if (list) {
+        list.name = action.payload.newName;
+        saveToLocalStorage(state);
+      }
+    },
   },
 });
 
@@ -83,6 +93,7 @@ export const {
   addListItem,
   updateListItem,
   deleteListItem,
+  changeListName,
 } = listsSlice.actions;
 
 export default listsSlice.reducer;
